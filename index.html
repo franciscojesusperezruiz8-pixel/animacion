@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Perro Nivel Cine 🐶✨</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #0a0a25, #000);
+}
+
+/* CANVAS */
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* BOTÓN */
+#botonInicio {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 18px 40px;
+    font-size: 24px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(45deg, #6a5acd, #00c3ff);
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* CONTENIDO */
+#animacion {
+    display: none;
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+}
+
+/* PERRO MÁS REALISTA */
+.perro {
+    position: relative;
+    width: 240px;
+    height: 200px;
+    margin: auto;
+}
+
+/* CABEZA */
+.cabeza {
+    width: 130px;
+    height: 120px;
+    background: linear-gradient(#d8a15d, #c28b4d);
+    border-radius: 50%;
+    position: absolute;
+    left: 55px;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.2);
+}
+
+/* OREJAS */
+.oreja {
+    width: 45px;
+    height: 80px;
+    background: #b97c3c;
+    position: absolute;
+    top: -25px;
+    border-radius: 50%;
+}
+
+.izq { left: 5px; transform: rotate(-25deg); }
+.der { right: 5px; transform: rotate(25deg); }
+
+/* OJOS */
+.ojo {
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 45px;
+    overflow: hidden;
+}
+
+.ojo.izq { left: 35px; }
+.ojo.der { right: 35px; }
+
+.pupila {
+    width: 8px;
+    height: 8px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    animation: mirar 3s infinite;
+}
+
+/* MOVIMIENTO DE OJOS */
+@keyframes mirar {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(3px,1px); }
+    50% { transform: translate(-2px,2px); }
+    75% { transform: translate(2px,-1px); }
+    100% { transform: translate(0,0); }
+}
+
+/* PARPADEO */
+.ojo::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #d8a15d;
+    top: 0;
+    left: 0;
+    animation: blink 5s infinite;
+}
+
+@keyframes blink {
+    0%, 92%, 100% { height: 0; }
+    95% { height: 100%; }
+}
+
+/* NARIZ */
+.nariz {
+    width: 22px;
+    height: 16px;
+    background: black;
+    border-radius: 50%;
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* LENGUA */
+.lengua {
+    width: 22px;
+    height: 35px;
+    background: pink;
+    border-radius: 50%;
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: lengua 2s infinite;
+}
+
+@keyframes lengua {
+    0%,100% { height: 12px; }
+    50% { height: 35px; }
+}
+
+/* CUERPO */
+.cuerpo {
+    width: 150px;
+    height: 90px;
+    background: linear-gradient(#d8a15d, #c28b4d);
+    border-radius: 60px;
+    position: absolute;
+    bottom: 0;
+    left: 45px;
+}
+
+/* COLA */
+.cola {
+    width: 70px;
+    height: 18px;
+    background: #b97c3c;
+    position: absolute;
+    bottom: 60px;
+    right: -35px;
+    border-radius: 20px;
+    transform-origin: left center;
+    animation: cola 0.25s infinite alternate;
+}
+
+@keyframes cola {
+    0% { transform: rotate(25deg); }
+    100% { transform: rotate(-25deg); }
+}
+
+/* TEXTO */
+.texto {
+    margin-top: 20px;
+    font-size: 38px;
+    color: white;
+    text-shadow: 0 0 10px #00c3ff, 0 0 20px #6a5acd;
+}
+
+/* CURSOR */
+.cursor {
+    display: inline-block;
+    width: 8px;
+    background: white;
+    margin-left: 5px;
+    animation: cursor 1s infinite;
+}
+
+@keyframes cursor {
+    50% { opacity: 0; }
+}
+
+/* CORAZONES SUAVES */
+.corazon {
+    position: absolute;
+    color: rgba(255,100,150,0.7);
+    animation: subir 6s linear infinite;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="estrellas"></canvas>
+
+<button id="botonInicio">Hola, presióname</button>
+
+<div id="animacion">
+
+<div class="perro">
+    <div class="cabeza">
+        <div class="oreja izq"></div>
+        <div class="oreja der"></div>
+
+        <div class="ojo izq"><div class="pupila"></div></div>
+        <div class="ojo der"><div class="pupila"></div></div>
+
+        <div class="nariz"></div>
+        <div class="lengua"></div>
+    </div>
+
+    <div class="cuerpo"></div>
+    <div class="cola"></div>
+</div>
+
+<div class="texto">
+    <span id="textoAnimado"></span><span class="cursor"></span>
+</div>
+
+</div>
+
+<script>
+// BOTÓN
+const boton = document.getElementById("botonInicio");
+const animacion = document.getElementById("animacion");
+
+boton.onclick = () => {
+    boton.style.display = "none";
+    animacion.style.display = "block";
+    escribirTexto();
+};
+
+// TEXTO
+const textoElemento = document.getElementById("textoAnimado");
+const mensaje = "Holi Alexa, eres muy linda";
+
+function escribirTexto(){
+    let i = 0;
+    function escribir(){
+        if(i < mensaje.length){
+            textoElemento.textContent += mensaje[i];
+            i++;
+            setTimeout(escribir, 65);
+        }
+    }
+    escribir();
+}
+
+// ESTRELLAS
+const canvas = document.getElementById("estrellas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let estrellas = Array.from({length:120}, () => ({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    size: Math.random()*2,
+    speed: Math.random()*0.4+0.1
+}));
+
+function animar(){
+    ctx.fillStyle="rgba(0,0,20,0.5)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    estrellas.forEach(e=>{
+        ctx.beginPath();
+        ctx.arc(e.x,e.y,e.size,0,Math.PI*2);
+        ctx.fillStyle="white";
+        ctx.fill();
+
+        e.y += e.speed;
+        if(e.y > canvas.height){
+            e.y = 0;
+            e.x = Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animar);
+}
+animar();
+
+// CORAZONES SUAVES
+function crearCorazon(){
+    const c = document.createElement("div");
+    c.className = "corazon";
+    c.innerHTML = "💖";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.fontSize = (15 + Math.random()*20) + "px";
+
+    document.body.appendChild(c);
+
+    setTimeout(()=>c.remove(),6000);
+}
+setInterval(crearCorazon, 1200);
+</script>
+
+</body>
+</html>
